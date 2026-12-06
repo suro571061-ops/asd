@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Домовик — CRM для продажи недвижимости</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Домовик">
+<meta name="theme-color" content="#3b2a1d">
+<style>
+:root{--bg:#f6ebd9;--side:#3b2a1d;--sideink:#f3e1c7;--card:#fffaf2;--ink:#33241a;--mute:#8b7561;--acc:#d98e2b;--acc2:#a8571f;--ok:#5a8a4b;--bad:#b4442f;--line:#ead8bc;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1610;--side:#150e09;--card:#2d2118;--ink:#f6e7d0;--mute:#b9a38b;--acc:#f0b155;--acc2:#e08a4a;--ok:#92b87f;--bad:#e5806a;--line:#41322a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Nunito","Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:200px 1fr;grid-template-rows:34px 1fr 26px;overflow:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0}h3{font-size:1rem}.drawer h2{font-size:1.15rem}
+aside{width:200px;flex:none;background:var(--side);color:var(--sideink);display:flex;flex-direction:column;padding:22px 14px;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+aside h1{font-size:1.25rem;padding:0 10px 14px}
+aside button{display:flex;gap:10px;align-items:center;border:0;background:none;color:inherit;font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:left;width:100%;margin-bottom:4px}
+aside button:hover{background:#ffffff14}
+aside button.on{background:var(--acc);color:#2a1a0c}
+aside .n{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:.75rem;padding:0 8px}
+aside .foot{margin-top:auto;font-size:.8rem;opacity:.7;padding:10px}
+main{flex:1;min-width:0;overflow-y:auto;padding:18px 24px calc(30px + env(safe-area-inset-bottom,0px))}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.head h2{font-size:1.3rem}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
+.btn{border:0;background:var(--acc);color:#2a1a0c;font:inherit;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn.o{background:none;border:2px solid var(--acc);color:var(--ink)}
+.btn.r{background:none;border:2px solid var(--line);color:var(--bad)}
+.btn.s{padding:6px 12px;font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:20px}
+.kpi,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--mute)}.kpi b{display:block;font-size:1.25rem;font-family:"Fraunces",Georgia,serif}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.img{height:105px;position:relative}
+.img svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:10px;top:10px;background:#0006;color:#fff;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.fav{position:absolute;right:10px;top:10px;border:0;background:#fffd;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;color:var(--bad)}
+.info{padding:8px 12px 12px}
+.price{font-weight:900;font-size:1.05rem}
+.sub{color:var(--mute);font-size:.88rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:.82rem;font-weight:700}
+.st{border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:800;background:var(--line)}
+.st.g{background:var(--ok);color:#fff}.st.y{background:var(--acc);color:#2a1a0c}.st.b{background:var(--bad);color:#fff}
+.inbox{display:grid;grid-template-columns:300px 1fr;gap:14px;min-height:420px}
+.li{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.li.on{background:var(--line)}
+.msg{background:var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;max-width:70%}
+.msg.me{background:var(--acc);color:#2a1a0c;margin-left:auto}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.78rem;color:var(--mute)}
+.bars i{display:block;width:100%;background:var(--acc);border-radius:8px 8px 0 0;min-height:3px}
+.hb{margin:10px 0}.hb span{display:flex;justify-content:space-between;font-size:.9rem}.hb i{display:block;height:10px;border-radius:99px;background:var(--acc);margin-top:3px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-10px 0 40px #0004;overflow-y:auto;z-index:10}
+.drawer .pad{padding:20px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px}
+.spec b{display:block}.spec small{color:var(--mute)}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.show{opacity:1}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.empty{text-align:center;color:var(--mute);padding:40px}
+#tb{grid-column:1/3;grid-row:1;background:var(--side);color:var(--sideink);display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:.85rem;border-bottom:1px solid #0004}
+#sb{grid-column:1/3;grid-row:3;background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:.78rem;display:flex;align-items:center;padding:0 14px}
+aside{grid-row:2;overflow-y:auto}main{grid-row:2;min-height:0}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.cols,.cols3,.form,.inbox{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){body{display:flex;flex-direction:column}#tb,#sb{display:none}aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px}aside h1,aside .foot{display:none}aside button{white-space:nowrap;width:auto}main{padding:16px}}
+</style>
+</head>
+<body>
+<div id="tb">🏡 Домовик — управление продажами недвижимости</div>
+<aside id="side"></aside>
+<main id="main"></main>
+<div id="sb"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var TYPES=["Квартира","Дом","Новостройка","Пентхаус"],AREAS=["Центр","Парк","Набережная","Новый район","Холмы","Старый город"];
+var SEED=[["Светлая 2-комнатная у парка","Квартира","Парк",2,58,118000],["Дом с садом и террасой","Дом","Холмы",4,160,265000],["Студия в новостройке","Новостройка","Новый район",1,31,64000],["Пентхаус с видом на город","Пентхаус","Центр",4,210,590000],["3-комнатная после ремонта","Квартира","Старый город",3,84,172000],["Семейный дом у реки","Дом","Набережная",5,190,330000],["Уютная 1-комнатная","Квартира","Центр",1,39,76000],["Квартира в ЖК Бархат","Новостройка","Набережная",2,62,131000],["Таунхаус с гаражом","Дом","Новый район",3,120,198000],["Лофт в центре","Квартира","Центр",2,70,155000]];
+var S={cash:0,sold:0,rev:[0,0,0,0,0,0,0],list:[],mine:[],deals:[],fav:[],page:"dash",sel:0,F:{q:"",t:"",a:"",max:"",s:"new"}};
+try{var sv=JSON.parse(localStorage.getItem("dom3"));if(sv)S=sv}catch(e){}
+if(!S.list.length)S.list=SEED.map(function(s,i){return{id:i+1,t:s[0],type:s[1],area:s[2],rooms:s[3],m2:s[4],price:s[5],seller:"Агентство"}});
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("ru-RU")},rnd=function(a,b){return a+Math.random()*(b-a)};
+function save(){try{localStorage.setItem("dom3",JSON.stringify(S))}catch(e){}}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.x);toast.x=setTimeout(function(){e.classList.remove("show")},2400)}
+var PAGES=[["dash","📊","Панель"],["cat","🏘️","Каталог"],["mine","🏠","Мои объекты"],["deals","💬","Сделки"],["cl","👥","Клиенты"],["sell","➕","Продать"],["an","📈","Аналитика"],["calc","🧮","Ипотека"]];
+function nav(){$("sb").textContent="Объектов на рынке: "+all().length+"   ·   Ваших в продаже: "+S.mine.filter(function(m){return m.st!=="sold"}).length+"   ·   Выручка: "+fmt(S.cash);var n=S.deals.filter(function(d){return d.st==="new"}).length;$("side").innerHTML='<h1>🏡 Домовик</h1>'+PAGES.map(function(p){return '<button data-pg="'+p[0]+'" class="'+(S.page===p[0]?"on":"")+'">'+p[1]+' '+p[2]+(p[0]==="deals"&&n?'<span class="n">'+n+'</span>':"")+'</button>'}).join("")+'<div class="foot">Данные хранятся в вашем браузере</div>'}
+function pic(l){var h=(l.id*47)%50+10,t=l.type==="Дом";return '<div class="img" style="background:linear-gradient(160deg,hsl('+h+',70%,78%),hsl('+(h+12)+',60%,62%))"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMax slice"><rect y="120" width="300" height="30" fill="hsl('+(h+90)+',25%,45%)" opacity=".5"/>'+(t?'<path d="M90 120V80l60-40 60 40v40z" fill="#fff" opacity=".9"/><path d="M80 82l70-48 70 48" stroke="#7a3d17" stroke-width="8" fill="none"/><rect x="138" y="94" width="24" height="26" fill="#7a3d17"/>':'<rect x="105" y="30" width="90" height="90" fill="#fff" opacity=".9"/><g fill="#d98e2b"><rect x="116" y="42" width="16" height="16"/><rect x="142" y="42" width="16" height="16"/><rect x="168" y="42" width="16" height="16"/><rect x="116" y="70" width="16" height="16"/><rect x="142" y="70" width="16" height="16"/><rect x="168" y="70" width="16" height="16"/></g><rect x="141" y="96" width="18" height="24" fill="#7a3d17"/>')+'</svg>'}
+function card(l){var f=S.fav.indexOf(l.id)>-1;return '<div class="card" data-o="'+l.id+'">'+pic(l)+'<span class="tag">'+l.type+'</span><button class="fav" data-f="'+l.id+'" aria-label="В избранное">'+(f?"♥":"♡")+'</button></div><div class="info"><div class="price">'+fmt(l.price)+'</div><div>'+l.t+'</div><div class="sub">'+l.rooms+' комн. · '+l.m2+' м² · '+l.area+' · '+fmt(l.price/l.m2)+'/м²</div></div></div>'}
+function all(){return S.list.concat(S.mine.filter(function(m){return m.st!=="sold"}))}
+function act(m){return m.st!=="sold"}
+function dash(){var a=S.mine.filter(act),v=S.mine.reduce(function(s,m){return s+m.views},0),nw=S.deals.filter(function(d){return d.st==="new"}).length,mx=Math.max.apply(null,S.rev.concat([1]));
+  var days=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  var by={};all().forEach(function(l){(by[l.area]=by[l.area]||[]).push(l.price/l.m2)});var ar=Object.keys(by).map(function(k){return[k,by[k].reduce(function(a,b){return a+b},0)/by[k].length]}).sort(function(a,b){return b[1]-a[1]}),am=ar.length?ar[0][1]:1;
+  return '<div class="head"><h2>Панель управления</h2><button class="btn" data-pg="sell">+ Новый объект</button></div><div class="kpis"><div class="kpi"><small>Выручка</small><b>'+fmt(S.cash)+'</b></div><div class="kpi"><small>Продано</small><b>'+S.sold+'</b></div><div class="kpi"><small>В продаже</small><b>'+a.length+'</b></div><div class="kpi"><small>Просмотры</small><b>'+v+'</b></div><div class="kpi"><small>Новые предложения</small><b>'+nw+'</b></div></div>'+
+  '<div class="cols"><div class="box"><h3>Выручка за 7 дней</h3><div class="bars">'+S.rev.map(function(r,i){return '<div>'+(r?fmt(r/1000)+'k':"")+'<i style="height:'+Math.max(2,r/mx*85)+'%"></i>'+days[i]+'</div>'}).join("")+'</div></div><div class="box"><h3>Цена за м² по районам</h3>'+ar.map(function(r){return '<div class="hb"><span><b>'+r[0]+'</b>'+fmt(r[1])+'</span><i style="width:'+r[1]/am*100+'%"></i></div>'}).join("")+'</div></div>'+
+  '<div class="box"><h3>Последняя активность</h3>'+(S.deals.length?S.deals.slice(-5).reverse().map(function(d){var m=S.mine.find(function(x){return x.id===d.lid});return '<div class="li" style="cursor:default">'+d.n+' — '+fmt(d.p)+' за «'+(m?m.t:"объект")+'» <span class="st '+stc(d.st)+'">'+stn(d.st)+'</span></div>'}).join(""):'<div class="empty">Пока нет активности. Опубликуйте объект, и покупатели начнут писать.</div>')+'</div>'}
+function stc(s){return s==="sold"?"g":s==="new"?"y":s==="dec"?"b":""}
+function stn(s){return {new:"Новое",talk:"Торг",sold:"Куплено",dec:"Отказ"}[s]}
+function cat(){var F=S.F;return '<div class="head"><h2>Каталог недвижимости</h2><span class="sub">'+all().length+' объектов</span></div><div class="filters"><input id="fq" placeholder="Поиск по названию" value="'+F.q.replace(/"/g,"")+'" aria-label="Поиск"><select id="ft" aria-label="Тип"><option value="">Любой тип</option>'+TYPES.map(function(t){return '<option'+(F.t===t?" selected":"")+'>'+t+'</option>'}).join("")+'</select><select id="fa" aria-label="Район"><option value="">Любой район</option>'+AREAS.map(function(t){return '<option'+(F.a===t?" selected":"")+'>'+t+'</option>'}).join("")+'</select><input id="fm" type="number" placeholder="Цена до, $" value="'+F.max+'" aria-label="Максимальная цена"><select id="fs" aria-label="Сортировка"><option value="new">Новые</option><option value="lo"'+(F.s==="lo"?" selected":"")+'>Дешёвые</option><option value="hi"'+(F.s==="hi"?" selected":"")+'>Дорогие</option></select></div><div class="grid" id="cg"></div>'}
+function catGrid(){var F=S.F,i=all().filter(function(l){return l.t.toLowerCase().indexOf(F.q.toLowerCase())>-1&&(!F.t||l.type===F.t)&&(!F.a||l.area===F.a)&&(!F.max||l.price<=+F.max)});i.sort(function(a,b){return F.s==="lo"?a.price-b.price:F.s==="hi"?b.price-a.price:b.id-a.id});$("cg").innerHTML=i.length?i.map(card).join(""):'<div class="empty">Ничего не найдено. Измените фильтры.</div>'}
+function mine(){var m=S.mine;return '<div class="head"><h2>Мои объекты</h2><button class="btn" data-pg="sell">+ Новый объект</button></div>'+(m.length?'<table><tr><th>Объект</th><th>Район</th><th>Цена</th><th>Просмотры</th><th>Предложения</th><th>Статус</th><th>Действия</th></tr>'+m.map(function(x){var n=S.deals.filter(function(d){return d.lid===x.id}).length;return '<tr><td><b>'+x.t+'</b><div class="sub">'+x.type+', '+x.m2+' м²</div></td><td>'+x.area+'</td><td>'+fmt(x.st==="sold"?x.final:x.price)+'</td><td>'+x.views+'</td><td>'+n+'</td><td><span class="st '+(x.st==="sold"?"g":"y")+'">'+(x.st==="sold"?"Продано":"В продаже")+'</span></td><td>'+(x.st==="sold"?"":'<button class="btn s o" data-cut="'+x.id+'">−5%</button> <button class="btn s o" data-boost="'+x.id+'">Продвинуть</button> <button class="btn s r" data-del="'+x.id+'">Снять</button>')+'</td></tr>'}).join("")+'</table>':'<div class="box empty">У вас пока нет объектов. Нажмите «Новый объект».</div>')}
+function deals(){var d=S.deals.filter(function(x){return x.st!=="dec"||true}).slice().reverse();if(!d.length)return '<div class="head"><h2>Сделки</h2></div><div class="box empty">Предложений пока нет. Они появятся, когда покупатели заметят ваши объекты.</div>';
+  var cur=d.find(function(x){return x.id===S.sel})||d[0],m=S.mine.find(function(x){return x.id===cur.lid});
+  return '<div class="head"><h2>Сделки и переговоры</h2></div><div class="inbox"><div class="box" style="padding:0;overflow:hidden">'+d.map(function(x){var mm=S.mine.find(function(z){return z.id===x.lid});return '<div class="li '+(x.id===cur.id?"on":"")+'" data-d="'+x.id+'"><b>'+x.n+'</b> <span class="st '+stc(x.st)+'">'+stn(x.st)+'</span><div class="sub">'+fmt(x.p)+' · '+(mm?mm.t:"")+'</div></div>'}).join("")+'</div><div class="box"><h3>'+cur.n+' · '+(m?m.t:"")+'</h3><div class="sub">Ваша цена '+(m?fmt(m.price):"")+' · предложение '+fmt(cur.p)+'</div>'+cur.log.map(function(l){return '<div class="msg '+(l[0]?"me":"")+'">'+l[1]+'</div>'}).join("")+(cur.st==="new"||cur.st==="talk"?'<div class="row" style="margin-top:14px"><button class="btn" data-acc="'+cur.id+'">Принять '+fmt(cur.p)+'</button><button class="btn r" data-dec="'+cur.id+'">Отказать</button></div><label>Контрпредложение, $</label><div class="row"><input id="ctr" type="number" value="'+Math.round((cur.p+(m?m.price:cur.p))/2)+'"><button class="btn o" data-ctr="'+cur.id+'">Отправить</button></div>':'')+'</div></div>'}
+function cl(){return '<div class="head"><h2>Клиенты</h2></div>'+(S.deals.length?'<table><tr><th>Имя</th><th>Бюджет</th><th>Интересуется</th><th>Статус</th></tr>'+S.deals.map(function(d){var m=S.mine.find(function(x){return x.id===d.lid});return '<tr><td><b>'+d.n+'</b></td><td>'+fmt(d.p)+'</td><td>'+(m?m.t:"")+'</td><td><span class="st '+stc(d.st)+'">'+stn(d.st)+'</span></td></tr>'}).join("")+'</table>':'<div class="box empty">Клиентская база пуста. Покупатели добавляются автоматически.</div>')}
+function sell(){return '<div class="head"><h2>Новый объект</h2></div><div class="form"><div class="box"><label>Название</label><input id="s_t" placeholder="Например, 2-комнатная у парка"><div class="row"><div><label>Тип</label><select id="s_ty">'+TYPES.map(function(t){return '<option>'+t+'</option>'}).join("")+'</select></div><div><label>Район</label><select id="s_a">'+AREAS.map(function(t){return '<option>'+t+'</option>'}).join("")+'</select></div></div><div class="row"><div><label>Комнат</label><input id="s_r" type="number" min="1" value="2"></div><div><label>Площадь, м²</label><input id="s_m" type="number" min="10" value="60"></div><div><label>Цена, $</label><input id="s_p" type="number" min="1000" value="120000"></div></div><p class="sub" id="s_h"></p><button class="btn" id="s_go">Опубликовать</button></div><div id="s_pv"></div></div>'}
+function sellInit(){var g=function(i){return $(i).value},f=function(){var l={id:77,t:g("s_t")||"Название объекта",type:g("s_ty"),area:g("s_a"),rooms:+g("s_r"),m2:+g("s_m")||1,price:+g("s_p")||0},ar=all().filter(function(x){return x.area===l.area&&x.id!==77}),avg=ar.length?ar.reduce(function(s,x){return s+x.price/x.m2},0)/ar.length:0,r=l.price/l.m2;
+  $("s_pv").innerHTML='<h3 style="margin-bottom:10px">Так увидят покупатели</h3><div class="card" style="cursor:default">'+pic(l)+'<span class="tag">'+l.type+'</span></div><div class="info"><div class="price">'+fmt(l.price)+'</div><div>'+l.t+'</div><div class="sub">'+l.rooms+' комн. · '+l.m2+' м² · '+l.area+'</div></div></div>';
+  $("s_h").textContent=avg?"Цена за м²: "+fmt(r)+". В районе «"+l.area+"» в среднем "+fmt(avg)+(r>avg*1.15?". Цена выше рынка, продажа может затянуться.":r<avg*.85?". Цена ниже рынка, продадите быстро.":". Цена в рынке."):"Цена за м²: "+fmt(r)};
+  ["s_t","s_ty","s_a","s_r","s_m","s_p"].forEach(function(i){$(i).oninput=f;$(i).onchange=f});f();
+  $("s_go").onclick=function(){var t=g("s_t").trim(),p=+g("s_p"),m=+g("s_m");if(!t||p<1000||m<10){toast("Укажите название, цену и площадь");return}S.mine.push({id:Date.now(),t:t,type:g("s_ty"),area:g("s_a"),rooms:+g("s_r"),m2:m,price:p,seller:"Вы",views:0,boost:0,mine:1,st:"on"});S.page="mine";save();toast("Объект опубликован");render()}}
+function an(){var a=all(),by={};a.forEach(function(l){(by[l.type]=by[l.type]||[]).push(l)});var avg=a.length?a.reduce(function(s,l){return s+l.price},0)/a.length:0,conv=S.deals.length?Math.round(S.sold/S.deals.length*100):0;
+  return '<div class="head"><h2>Аналитика рынка</h2></div><div class="kpis" style="grid-template-columns:repeat(4,1fr)"><div class="kpi"><small>Объектов на рынке</small><b>'+a.length+'</b></div><div class="kpi"><small>Средняя цена</small><b>'+fmt(avg)+'</b></div><div class="kpi"><small>Конверсия в продажу</small><b>'+conv+'%</b></div><div class="kpi"><small>Избранное</small><b>'+S.fav.length+'</b></div></div><div class="cols3">'+Object.keys(by).map(function(k){var l=by[k],p=l.reduce(function(s,x){return s+x.price/x.m2},0)/l.length;return '<div class="box"><h3>'+k+'</h3><div class="price">'+fmt(p)+' / м²</div><div class="sub">'+l.length+' объектов · от '+fmt(Math.min.apply(null,l.map(function(x){return x.price})))+' до '+fmt(Math.max.apply(null,l.map(function(x){return x.price})))+'</div></div>'}).join("")+'</div>'}
+function pay(p,d,r,y){var m=r/1200,n=y*12,L=p*(1-d/100);return m?L*m/(1-Math.pow(1+m,-n)):L/n}
+function calc(){return '<div class="head"><h2>Ипотечный калькулятор</h2></div><div class="form"><div class="box"><label>Цена, $</label><input id="c_p" type="number" value="150000"><div class="row"><div><label>Взнос, %</label><input id="c_d" type="number" value="20"></div><div><label>Ставка, %</label><input id="c_r" type="number" value="9"></div><div><label>Срок, лет</label><input id="c_y" type="number" value="15"></div></div></div><div class="box" id="c_o"></div></div>'}
+function calcInit(){var g=function(i){return +$(i).value},f=function(){var p=g("c_p"),d=g("c_d"),r=g("c_r"),y=g("c_y"),m=pay(p,d,r,y),t=m*y*12,L=p*(1-d/100);$("c_o").innerHTML='<small class="sub">Платёж в месяц</small><div class="price" style="font-size:1.5rem">'+fmt(m)+'</div><p>Сумма кредита: <b>'+fmt(L)+'</b></p><p>Всего выплат: <b>'+fmt(t)+'</b></p><p>Переплата: <b class="dn">'+fmt(t-L)+'</b></p>'};["c_p","c_d","c_r","c_y"].forEach(function(i){$(i).oninput=f});f()}
+function render(){nav();var p=S.page,m=$("main");m.innerHTML={dash:dash,cat:cat,mine:mine,deals:deals,cl:cl,sell:sell,an:an,calc:calc}[p]();if(p==="cat")catGrid();if(p==="sell")sellInit();if(p==="calc")calcInit()}
+function detail(id){var l=all().find(function(x){return x.id===id});if(!l)return;var d=document.createElement("div");d.className="drawer";
+  d.innerHTML='<div class="pad"><button class="btn o s" id="x">✕ Закрыть</button></div>'+pic(l)+'<div class="pad"><div class="price" style="font-size:1.3rem">'+fmt(l.price)+'</div><h2>'+l.t+'</h2><div class="sub">'+l.type+' · '+l.area+' · продаёт '+l.seller+'</div><div class="spec"><div><b>'+l.rooms+'</b><small>комнат</small></div><div><b>'+l.m2+'</b><small>м²</small></div><div><b>'+fmt(l.price/l.m2)+'</b><small>за м²</small></div><div><b>'+fmt(pay(l.price,20,9,15))+'</b><small>ипотека/мес</small></div></div><p>Удобная планировка, развитая инфраструктура рядом, возможен торг.</p>'+(l.mine?'<p class="sub">Это ваше объявление.</p>':'<button class="btn" id="ct">Написать продавцу</button>')+'</div>';
+  document.body.appendChild(d);d.querySelector("#x").onclick=function(){d.remove()};var c=d.querySelector("#ct");if(c)c.onclick=function(){toast("Сообщение отправлено продавцу")}}
+document.addEventListener("click",function(e){var t=e.target,d=t.dataset;
+  if(d.pg){S.page=d.pg;save();return render()}
+  if(d.f){var i=S.fav.indexOf(+d.f);i>-1?S.fav.splice(i,1):S.fav.push(+d.f);save();return catGrid()}
+  var o=t.closest("[data-o]");if(o)return detail(+o.dataset.o);
+  if(d.d){S.sel=+d.d;return render()}
+  var D=function(id){return S.deals.find(function(x){return x.id==id})};
+  if(d.acc){var x=D(d.acc),m=S.mine.find(function(z){return z.id===x.lid}),net=x.p*.98;x.st="sold";m.st="sold";m.final=x.p;S.cash+=net;S.sold++;S.rev[6]+=net;S.deals.forEach(function(z){if(z.lid===m.id&&z.st!=="sold")z.st="dec"});x.log.push([1,"Сделка заключена за "+fmt(x.p)]);save();toast("Продано! Комиссия 2% удержана");return render()}
+  if(d.dec){var x2=D(d.dec);x2.st="dec";x2.log.push([1,"К сожалению, мы вынуждены отказать."]);save();return render()}
+  if(d.ctr){var x3=D(d.ctr),v=+$("ctr").value;if(v<1000)return;x3.log.push([1,"Мы готовы продать за "+fmt(v)]);
+    if(v<=x3.max){x3.p=v;x3.log.push([0,"Согласен, "+fmt(v)+" подходит. Готов купить."]);x3.st="new"}else{x3.log.push([0,"Это выше моего бюджета. Могу до "+fmt(Math.round(x3.max*.99))+"."]);x3.p=Math.round(x3.max*.99);x3.st="talk"}save();return render()}
+  if(d.boost){var m2=S.mine.find(function(z){return z.id==d.boost});m2.boost=30;save();return toast("Продвижение включено на 2 минуты")}
+  if(d.cut){var m3=S.mine.find(function(z){return z.id==d.cut});m3.price=Math.round(m3.price*.95);save();toast("Цена снижена на 5%");return render()}
+  if(d.del){S.mine=S.mine.filter(function(z){return z.id!=d.del});S.deals=S.deals.filter(function(z){return z.lid!=d.del});save();return render()}});
+function onF(e){var i=e.target.id,k={fq:"q",ft:"t",fa:"a",fm:"max",fs:"s"}[i];if(k){S.F[k]=e.target.value;catGrid()}}
+document.addEventListener("input",onF);document.addEventListener("change",onF);
+var NM=["Арман","Мария","Давид","Елена","Артём","Лиза","Нарек","Софья","Гор","Анна"],tk=0;
+setInterval(function(){var ch=0;tk++;S.mine.forEach(function(m){if(m.st==="sold")return;var k=m.boost>0?3:1;m.views+=Math.floor(rnd(0,5)*k);if(m.boost>0)m.boost--;
+  var n=S.deals.filter(function(d){return d.lid===m.id&&(d.st==="new"||d.st==="talk")}).length,r=m.price/m.m2,fair=r<1500?1.04:r<2500?.94:.82;
+  if(n<3&&Math.random()<.15*k){var mx=Math.round(m.price*rnd(.88,1.03)*fair),p=Math.round(mx*rnd(.9,.97));S.deals.push({id:Date.now()+Math.random(),lid:m.id,n:NM[Math.floor(Math.random()*NM.length)],p:p,max:mx,st:"new",log:[[0,"Здравствуйте! Меня заинтересовал объект «"+m.t+"». Предлагаю "+fmt(p)+"."]]});ch=1;toast("Новое предложение по «"+m.t+"»")}});
+  if(tk%20===0){S.rev.push(0);S.rev.shift()}
+  if(S.mine.length){save();nav();if(ch&&(S.page==="dash"||S.page==="deals"||S.page==="cl"))render();else if(S.page==="mine"&&!document.activeElement.closest("input"))render()}},4000);
+render();
+</script>
+</body>
+</html>
